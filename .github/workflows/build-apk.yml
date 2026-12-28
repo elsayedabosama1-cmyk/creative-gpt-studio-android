@@ -60,7 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: creative-gpt-studio-apk
-          path: creative-gpt-studio-apk/build/*.apk
+          path: creative-gpt-studio-apk/build/CreativeGPTStudio-*.apk
           if-no-files-found: error
 
       - name: Publish GitHub release
@@ -69,8 +69,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" creative-gpt-studio-apk/build/*.apk --clobber
+            gh release upload "$GITHUB_REF_NAME" creative-gpt-studio-apk/build/CreativeGPTStudio-*.apk --clobber
           else
-            gh release create "$GITHUB_REF_NAME" creative-gpt-studio-apk/build/*.apk \
+            gh release create "$GITHUB_REF_NAME" creative-gpt-studio-apk/build/CreativeGPTStudio-*.apk \
               --title "استوديو الإبداع $GITHUB_REF_NAME" --generate-notes
           fi
