@@ -18,9 +18,10 @@ https://creative-gpt-studio.elsayedabosama1.workers.dev/
 - `creative-gpt-studio-android-src.tar.gz` — the complete wrapper project: `src/` (MainActivity.java),
   `AndroidManifest.xml`, `res/` (icons in all densities + adaptive icon), `assets/offline.html`,
   `build.sh`, `README.md`. Unpack it and run `build.sh` to rebuild the APK.
-- `keystore/creative-gpt-studio-release.jks` — the release signing keystore. PKCS12, alias
-  `creativegptstudio`, RSA 2048, validity 10000 days, certificate SHA-256
-  `AD:9A:EB:7A:60:40:A9:CC:FF:0C:5A:9B:D8:D9:37:1F:D6:50:B1:2F:20:A1:2E:65:CE:D7:D4:47:9B:AD:64:40`.
+- The release signing keystore is **not in this repo**. It lives in the private repo
+  `elsayedabosama1-cmyk/creative-gpt-studio-signing` as `creative-gpt-studio-release.jks`:
+  PKCS12, alias `creativegptstudio`, RSA 4096, validity 10000 days, certificate SHA-256
+  `80:F3:FB:8C:AF:74:86:C8:2A:03:FF:04:25:86:96:EE:FF:13:1C:D8:43:FB:C5:03:06:32:B1:4D:9F:1E:3E:2B`.
 
 The keystore password is NOT in this repo. It lives in the user's Instinct Vault under
 "Creative GPT Studio APK signing keystore (creative-gpt-studio-release.jks, alias creativegptstudio)".
@@ -28,6 +29,14 @@ To use it on a build machine, an agent runs
 `tools vault write-file --key password --name "Creative GPT Studio APK signing keystore (creative-gpt-studio-release.jks, alias creativegptstudio)"`
 (the user approves sandbox access once, through the returned link), then
 `tools workspace put --path <returned path>` to copy it into the build sandbox.
+
+### Key rotation, 28 Dec 2026
+
+The old keystore (RSA 2048, SHA-256 `AD:9A:EB:7A:...:AD:64:40`) was deleted from this repo and retired.
+No APK signed with it was ever published, so no install needs migrating. Everything built from now on
+must be signed with the new key above. An APK signed with the old key cannot update one signed with the
+new key: uninstall first. The old key still exists in this repo's git history; it is worthless now, so
+the history was not rewritten.
 
 ## Rebuild
 
@@ -44,8 +53,8 @@ VC=2 VN=1.0.1 ./build.sh
 
 `build.sh` compiles the resources with aapt2, links the manifest, compiles the Java with javac,
 dexes with d8, zipaligns, signs (v1+v2+v3) and prints the SHA-256 of the result.
-The password is read from `keystore/keystore-password.txt`; place it there (mode 600) or edit
-`build.sh` to read it from wherever the vault file was copied.
+The password is read from a file you place yourself (for example `/tmp/keystore-password.txt`,
+mode 600) or wherever `build.sh` points; it is never committed to any repo.
 
 ## Signing rules (important)
 
