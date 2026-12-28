@@ -1,0 +1,76 @@
+name: build-apk
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK=$SDK" >> "$GITHUB_ENV"
+          SDKMGR=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          echo "sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" --licenses > /dev/null 2>&1 || true
+          "$SDKMGR" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+      - name: Prepare release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CREATIVE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.CREATIVE_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p creative-gpt-studio-apk/keystore
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > creative-gpt-studio-apk/keystore/creative-gpt-studio-release.jks
+          printf '%s' "$KEYSTORE_PASSWORD" > creative-gpt-studio-apk/keystore/keystore-password.txt
+          keytool -list -v -keystore creative-gpt-studio-apk/keystore/creative-gpt-studio-release.jks \
+            -alias "${KEY_ALIAS:-creativegptstudio}" -storepass "$KEYSTORE_PASSWORD" | grep -E 'SHA1:|SHA256:'
+
+      - name: Build and sign APK
+        env:
+          VC: '1'
+          VN: '1.0.0'
+        run: |
+          set -euo pipefail
+          bash creative-gpt-studio-apk/build.sh 2>&1 | tee build.log
+          grep -E 'SHA-256|Signer' build.log | head -5
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: creative-gpt-studio-apk
+          path: creative-gpt-studio-apk/build/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" creative-gpt-studio-apk/build/*.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" creative-gpt-studio-apk/build/*.apk \
+              --title "استوديو الإبداع $GITHUB_REF_NAME" --generate-notes
+          fi
