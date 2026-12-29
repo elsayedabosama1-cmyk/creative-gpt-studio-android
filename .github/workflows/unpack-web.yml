@@ -1,0 +1,31 @@
+name: unpack-web
+
+# مرة واحدة: يفك مصدر الواجهة من التار ويحطه في web/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract the web app source into web/
+        run: |
+          set -euo pipefail
+          test -f creative-gpt-studio-web-src.tar.gz
+          rm -rf web && mkdir -p web
+          tar -xzf creative-gpt-studio-web-src.tar.gz -C web --strip-components=1
+          ls -la web
+          test -f web/public/index.html
+          test -f web/worker/wrangler.toml
+      - name: Commit the extracted tree
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A web
+          if git diff --cached --quiet; then echo nothing-to-commit; else git commit -m 'web: unpack the app source into web/ (design-system v1)'; git push; fi
