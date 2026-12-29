@@ -3,6 +3,8 @@
  * Static assets come from /public (shared with the Node build), data lives in D1,
  * and the model runs on Workers AI through the platform binding (no API key at runtime).
  */
+import { verifyGoogleIdToken, assertAllowedOwner, GoogleAuthError } from './google-id-token.js';
+
 const MODEL_CATALOG = [
   { id: '@cf/qwen/qwen3.8-27b', label: 'Qwen3.8 27B', vision: false },
   { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', label: 'Llama 3.3 70B (أعلى جودة، يستهلك الحصة أسرع)', vision: false },
@@ -228,7 +230,7 @@ export async function handleApi(request, env) {
   const body = async () => { try { return await request.json(); } catch { return {}; } };
 
   if (path === '/api/auth' && method === 'GET') {
-    return json({ authed: await authed(request, env), passwordRequired: !!(env.APP_PASSWORD || '').trim(), local: false });
+    return json({ authed: await authed(request, env), passwordRequired: !!(env.APP_PASSWORD || '').trim(), googleClientId: (env.GOOGLE_CLIENT_ID || '').trim() || null, local: false });
   }
   if (path === '/api/login' && method === 'POST') {
     const pw = (env.APP_PASSWORD || '').trim();
@@ -245,6 +247,32 @@ export async function handleApi(request, env) {
       return json({ error: 'wrong', message: 'كلمة المرور غير صحيحة' }, 401);
     }
     await clearLoginFailures(db, ip);
+    return json({ ok: true }, 200, { 'set-cookie': await issueSession(env) });
+  }
+  if (path === '/api/auth/google' && method === 'POST') {
+    const clientId = (env.GOOGLE_CLIENT_ID || '').trim();
+    if (!clientId) return json({ error: 'google_disabled', message: 'الدخول بجوجل غير مهيأ على الخادم.' }, 503);
+    const payload = await body();
+    const credential = String(payload.credential || '');
+    const nonce = String(payload.nonce || '');
+    if (!credential || nonce.length < 16) {
+      return json({ error: 'invalid_request', message: 'طلب الدخول ناقص.' }, 400);
+    }
+    let identity;
+    try {
+      identity = await verifyGoogleIdToken(credential, { clientId });
+    } catch (error) {
+      const code = error instanceof GoogleAuthError ? error.code : 'google_token_invalid';
+      return json({ error: code, message: 'تعذر التحقق من حساب Google.' }, error instanceof GoogleAuthError ? error.status : 401);
+    }
+    if (!identity.nonce || identity.nonce !== nonce) {
+      return json({ error: 'nonce_mismatch', message: 'محاولة الدخول غير متطابقة. ابدأ من جديد.' }, 401);
+    }
+    try {
+      assertAllowedOwner(identity, env.OWNER_EMAIL);
+    } catch (error) {
+      return json({ error: 'email_not_allowed', message: 'هذا الحساب غير مسموح له بالدخول.' }, 403);
+    }
     return json({ ok: true }, 200, { 'set-cookie': await issueSession(env) });
   }
   if (path === '/api/logout' && method === 'POST') {
