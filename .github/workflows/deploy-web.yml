@@ -1,0 +1,44 @@
+name: deploy-web
+
+# ينشر الواجهة والـWorker على Cloudflare بعد كل دفع على main في web/.
+# الأسرار المطلوبة: CLOUDFLARE_API_TOKEN و CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/public/**'
+      - 'web/worker/**'
+      - 'web/package.json'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-creative-web
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install wrangler
+        run: npm install --no-audit --no-fund --global wrangler@4
+
+      - name: Deploy the Worker and the static assets
+        working-directory: web/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_API_TOKEN:?CLOUDFLARE_API_TOKEN is missing from the repository secrets}"
+          wrangler deploy
