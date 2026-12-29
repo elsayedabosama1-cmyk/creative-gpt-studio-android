@@ -54,8 +54,8 @@ jobs:
 
       - name: Build and sign APK
         env:
-          VC: '1'
-          VN: '1.0.0'
+          VC: '2'
+          VN: '1.0.1'
         run: |
           set -euo pipefail
           bash creative-gpt-studio-apk/build.sh 2>&1 | tee build.log
