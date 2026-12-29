@@ -51,6 +51,9 @@ svg { width: 18px; height: 18px; display: block; }
 .conv:hover .conv-actions { display: flex; }
 .conv-actions button { background: none; border: 0; cursor: pointer; color: var(--text-muted); padding: 0 var(--sp-1); border-radius: var(--r-sm); font-size: var(--fs-xs); min-height: 32px; }
 .conv-actions button:hover { background: var(--border); color: var(--text); }
+/* الخلفية المعتمة للقائمة على الموبايل فقط — بره الموبايل مالهاش دور في شبكة الهيكل */
+.sidebar-backdrop { display: none; }
+
 .sidebar-foot { border-top: 1px solid var(--border); padding: var(--sp-2) var(--sp-2) var(--sp-3); display: grid; gap: var(--sp-1); }
 .status-line { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-xs); color: var(--text-muted); }
 .dot { width: 8px; height: 8px; border-radius: var(--r-full); background: var(--text-muted); flex: none; }
