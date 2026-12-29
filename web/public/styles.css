@@ -213,3 +213,7 @@ table.data th { color: var(--text-muted); font-weight: var(--fw-medium); font-si
 @media (min-width: 901px) { .mobile-only { display: none; } }
 
 .test-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 80; background: var(--danger); color: var(--on-danger); font-size: var(--fs-xs); text-align: center; padding: var(--sp-1) var(--sp-3); }
+
+/* الدخول بحساب Google — زر GIS الرسمي، يظهر فقط لو الخادم ضبط GOOGLE_CLIENT_ID */
+.google-signin { display: flex; justify-content: center; margin-top: 4px; }
+.google-signin[hidden] { display: none; }
