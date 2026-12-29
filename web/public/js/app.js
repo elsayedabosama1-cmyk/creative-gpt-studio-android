@@ -110,6 +110,36 @@ function showLogin(auth) {
     err.textContent = 'التطبيق مقفول للوصول الخارجي. عيّن APP_PASSWORD على الخادم ثم أعد التحميل.';
     $('#login-form').querySelectorAll('input,button').forEach((n) => { n.disabled = true; });
   }
+  const googleBox = $('#google-signin');
+  if (googleBox && auth && auth.googleClientId) {
+    googleBox.hidden = false;
+    const nonce = newNonce();
+    const start = () => {
+      const g = window.google;
+      if (!g || !g.accounts || !g.accounts.id) return;
+      g.accounts.id.initialize({
+        client_id: auth.googleClientId,
+        nonce,
+        callback: async (response) => {
+          if (!response || !response.credential) return;
+          try {
+            await api.post('/api/auth/google', { credential: response.credential, nonce });
+            location.reload();
+          } catch (e2) { err.textContent = e2.message || 'تعذر الدخول بحساب Google'; }
+        }
+      });
+      g.accounts.id.renderButton(googleBox, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'ar', width: 280 });
+    };
+    if (window.google && window.google.accounts) start();
+    else {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.onload = start;
+      document.head.appendChild(script);
+    }
+  }
+
   $('#login-form').onsubmit = async (e) => {
     e.preventDefault();
     try {
@@ -1051,3 +1081,9 @@ boot().catch((err) => {
   showLogin({ passwordRequired: true });
   $('#login-error').textContent = 'تعذر تحميل التطبيق. أعد تحميل الصفحة.';
 });
+
+/** nonce جديد لكل محاولة دخول: يربط التوكن بالمحاولة ويمنع إعادة استخدامه. */
+function newNonce() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
