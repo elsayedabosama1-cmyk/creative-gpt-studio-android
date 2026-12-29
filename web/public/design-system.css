@@ -17,6 +17,20 @@
   --brand-2: #9bb8ff;
   --on-brand: #0b0c0e;
 
+  /* ---------- تباين الهوية (مراجعة خارجية) ---------- */
+  --brand-accessible: #9bb8ff;
+  --border-control: #6b7380;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --tonal-1: #16181d;
+  --tonal-2: #1b1e24;
+  --tonal-3: #22262d;
+  --target-min: 44px;
+  --control-height: 48px;
+  --state-pressed: rgba(255, 255, 255, 0.12);
+  --state-disabled-bg: #1a1d22;
+  --state-disabled-text: #7c848f;
+  --state-disabled-opacity: 0.55;
+
   /* ---------- الحياد (داكن = الافتراضي) ---------- */
   --bg: #08090b;
   --surface: #14161a;
@@ -54,9 +68,9 @@
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px; --r-full: 999px;
 
   /* ---------- الظلال ---------- */
-  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --sh-2: 0 4px 12px rgba(0, 0, 0, 0.10);
-  --sh-3: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --sh-2: 0 6px 16px rgba(0, 0, 0, 0.50);
+  --sh-3: 0 16px 40px rgba(0, 0, 0, 0.60);
 
   /* ---------- الحركة ---------- */
   --t-fast: 120ms; --t-base: 200ms; --t-slow: 320ms;
@@ -85,6 +99,19 @@
   --brand-soft: rgba(47, 95, 224, 0.10);
   --brand-2: #4f8df7;
   --on-brand: #ffffff;
+
+  --brand-accessible: #2f5fe0;
+  --border-control: #80868f;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --tonal-1: #ffffff;
+  --tonal-2: #f1f2f4;
+  --tonal-3: #e9ebef;
+  --target-min: 44px;
+  --control-height: 48px;
+  --state-pressed: rgba(0, 0, 0, 0.06);
+  --state-disabled-bg: #eceef1;
+  --state-disabled-text: #6b7280;
+  --state-disabled-opacity: 0.6;
 
   --bg: #f7f7f8;
   --surface: #ffffff;
@@ -151,3 +178,22 @@ a:hover { text-decoration: underline; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================ الحالات والأحجام ============================ */
+button, .btn, input, select, textarea { min-height: var(--control-height); }
+:where(a, button, [role='button'], summary) { min-block-size: var(--target-min); }
+button:disabled, [aria-disabled='true'], .btn[disabled] {
+  background: var(--state-disabled-bg);
+  color: var(--state-disabled-text);
+  border-color: var(--border-control);
+  cursor: not-allowed;
+  opacity: var(--state-disabled-opacity);
+}
+button:not(:disabled):active, .btn:not([disabled]):active,
+[role='button']:not([aria-disabled='true']):active {
+  background-image: linear-gradient(var(--state-pressed), var(--state-pressed));
+}
+:where(input, select, textarea) { border: 1px solid var(--border-control); border-radius: var(--r-md); background: var(--field, var(--surface)); }
+.card, .panel, .sheet { background: var(--tonal-1); border: 1px solid var(--hairline); }
+.card:hover, .panel:hover { background: var(--tonal-2); }
+:where(button, .btn, .chip, .tag) { white-space: normal; overflow-wrap: anywhere; }
