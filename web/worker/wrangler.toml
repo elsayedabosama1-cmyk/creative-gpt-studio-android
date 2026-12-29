@@ -20,3 +20,7 @@ database_id = "6bf37377-57f5-4c7f-9685-3ced9a0641c7"
 
 [observability]
 enabled = true
+
+# معرّف عميل Google العام (مش سر). البريد المسموح في OWNER_EMAIL كسر.
+[vars]
+GOOGLE_CLIENT_ID = "327407124260-402edql9i0ivpo70eujuni4j9motp0k0.apps.googleusercontent.com"
