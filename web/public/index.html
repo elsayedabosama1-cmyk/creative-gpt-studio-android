@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Creative GPT Studio — استوديو الإبداع</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#08090B">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/design-system.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236c8cff'/%3E%3Cpath d='M20 44V20h10a8 8 0 0 1 0 16h-4l9 8' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3.5 21l1.8-4.5A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.2l2 2.4h7.8A2.5 2.5 0 0 1 21 10v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M20 11.5 12 19.5a5 5 0 0 1-7-7l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.8 1.8 0 0 1-2.5-2.5l7.7-7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 12 4.5 4.5 7.6 12l-3.1 7.5L20 12Z" fill="currentColor"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6.5 7l.8 12a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div id="login" class="login hidden">
+  <form class="login-card" id="login-form">
+    <div class="brand-mark" dir="ltr">C</div>
+    <h1>Creative GPT Studio</h1>
+    <p class="muted">أدخل كلمة المرور للدخول إلى الاستوديو.</p>
+    <input type="password" id="login-password" placeholder="كلمة المرور" autocomplete="current-password" required>
+    <button class="btn primary" type="submit">دخول</button>
+    <div class="login-error" id="login-error"></div>
+  </form>
+</div>
+
+<div id="shell" class="shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <div class="brand-mark small" dir="ltr">C</div>
+        <div>
+          <div class="brand-name">استوديو الإبداع</div>
+          <div class="brand-sub">Creative GPT Studio</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="collapse-btn" title="إخفاء القائمة" aria-label="إخفاء القائمة">‹</button>
+    </div>
+
+    <button class="btn primary new-chat" id="new-chat">
+      <span class="plus">+</span> محادثة جديدة
+    </button>
+
+    <div class="search-wrap">
+      <input type="search" id="search" placeholder="ابحث في المحادثات…" aria-label="بحث">
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="chat"><svg class="ico"><use href="#i-chat"/></svg> المحادثة</button>
+      <button class="nav-item" data-view="projects"><svg class="ico"><use href="#i-folder"/></svg> المشروعات</button>
+      <button class="nav-item" data-view="settings"><svg class="ico"><use href="#i-gear"/></svg> الإعدادات</button>
+    </nav>
+
+    <div class="conv-list" id="conv-list"></div>
+
+    <div class="sidebar-foot">
+      <button class="nav-item" id="archive-toggle"><svg class="ico"><use href="#i-archive"/></svg> <span id="archive-label">الأرشيف</span></button>
+      <button class="nav-item" id="theme-toggle"><svg class="ico" id="theme-icon"><use href="#i-moon"/></svg> <span id="theme-label">الوضع الداكن</span></button>
+      <div class="status-line" id="sidebar-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">جارٍ التحقق من الاتصال…</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <main class="main" id="main">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="menu-btn" aria-label="القائمة">☰</button>
+      <div class="topbar-title">
+        <h2 id="conv-title" contenteditable="false" spellcheck="false">محادثة جديدة</h2>
+        <div class="topbar-sub" id="topbar-sub"></div>
+      </div>
+      <div class="topbar-actions">
+        <span class="chip" id="model-chip" title="الموديل المستخدم">—</span>
+        <button class="icon-btn" id="refresh-models" title="تحديث قائمة الموديلات"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </header>
+
+    <section class="view" id="view-chat">
+      <div class="messages" id="messages">
+        <div class="empty" id="empty-state">
+          <div class="empty-inner">
+            <div class="brand-mark big" dir="ltr">C</div>
+            <h1>إيه اللي هنعمله النهاردة؟</h1>
+            <p class="muted">اكتب فكرتك بالعربي، أو ارفع صورة أو ملفًا، والمساعد يشتغل معاك خطوة بخطوة.</p>
+            <div class="suggestions" id="suggestions">
+              <button class="suggestion" data-text="اكتب لي برومبت احترافي لإنفوجراف صحفي عن أزمة الطرق في مصر، مع وصف المشهد والإضاءة ولوحة الألوان ونسبة الأبعاد.">برومبت احترافي لفكرة</button>
+              <button class="suggestion" data-text="اقترح لي ٣ تصورات بصرية مختلفة تمامًا لإنفوجراف عن أسعار الذهب، لكل تصور: الفكرة والأسلوب والألوان والمقاس.">٣ تصورات بصرية</button>
+              <button class="suggestion" data-text="لخص لي هذا النص في ٥ نقاط قصيرة، واستخرج الأرقام والتواريخ المهمة، ونبهني لو في معلومة ناقصة أو متعارضة.">تلخيص واستخراج أرقام</button>
+              <button class="suggestion" data-text="راجع النص ده لغويًا ونحويًا، وصحح الأخطاء الإملائية، وحافظ على المعنى بالكامل.">مراجعة نص عربي</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="drop-hint" id="drop-hint">أفلت الملف هنا لإرفاقه</div>
+        <div class="attachments" id="attachments"></div>
+        <form class="composer" id="composer">
+          <button type="button" class="icon-btn attach" id="attach-btn" title="إرفاق صورة أو ملف"><svg><use href="#i-paperclip"/></svg></button>
+          <input type="file" id="file-input" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif,.txt,.md,.csv,.json,.js,.ts,.css,.html,.xml,.yml,.yaml,.srt,.log,.py,.sql">
+          <textarea id="input" rows="1" placeholder="اكتب رسالتك…" aria-label="رسالة"></textarea>
+          <button type="submit" class="btn send" id="send-btn" title="إرسال"><svg><use href="#i-send"/></svg></button>
+          <button type="button" class="btn stop hidden" id="stop-btn" title="إيقاف">■</button>
+        </form>
+        <div class="composer-foot">
+          <span id="composer-note" class="muted small">جارٍ التحقق من مزوّد النموذج…</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-projects"></section>
+    <section class="view hidden" id="view-settings"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="modal-root"></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

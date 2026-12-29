@@ -1,0 +1,5 @@
+{
+  "name": "creative-gpt-studio-worker",
+  "private": true,
+  "type": "module"
+}

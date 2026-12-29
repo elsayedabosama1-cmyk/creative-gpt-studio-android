@@ -1,0 +1,21 @@
+{
+  "name": "creative-gpt-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "استوديو شخصي للإنفوجرافات وهندسة البرومبتات — المرحلة الأولى",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "wrangler": "^4.172.1"
+  }
+}

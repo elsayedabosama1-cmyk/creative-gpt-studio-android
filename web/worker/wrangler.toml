@@ -1,0 +1,22 @@
+name = "creative-gpt-studio"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# الواجهة تُقدَّم من مجلد public المشترك مع نسخة Node
+[assets]
+directory = "../public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# نموذج Workers AI عبر ربط المنصة (بدون مفتاح وقت التشغيل)
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "creative-gpt-studio"
+database_id = "6bf37377-57f5-4c7f-9685-3ced9a0641c7"
+
+[observability]
+enabled = true

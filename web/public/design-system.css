@@ -1,0 +1,153 @@
+/* ============================================================
+   نظام التصميم الموحّد v1.0 — استوديو الإبداع
+   الهوية: #4F8DF7 · الثانوي: #9BB8FF
+   المصدر الوحيد للتوكنز. ممنوع لون أو حجم خط مكتوب بالإيد في styles.css.
+   ============================================================ */
+
+/* الخط عربي مستضاف جوّا التطبيق — مفيش Google Fonts ولا CDN */
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/cairo-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/cairo-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/cairo-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+
+:root {
+  /* ---------- الهوية ---------- */
+  --brand: #4f8df7;
+  --brand-strong: #3f7ae4;
+  --brand-soft: rgba(79, 141, 247, 0.14);
+  --brand-2: #9bb8ff;
+  --on-brand: #0b0c0e;
+
+  /* ---------- الحياد (داكن = الافتراضي) ---------- */
+  --bg: #08090b;
+  --surface: #14161a;
+  --surface-2: #1c1f25;
+  --border: #2a2f38;
+  --border-strong: #3a4048;
+  --text: #f2eee4;
+  --text-dim: #b9b3a6;
+  --text-muted: #918c81;
+  --text-inverse: #0b0c0e;
+  --field: #1c1f25;
+
+  /* ---------- الحالات (ممنوع استخدامها كهوية) ---------- */
+  --success: #3ecf9a; --success-soft: rgba(62, 207, 154, 0.18);
+  --warning: #e5a13a; --warning-soft: rgba(229, 161, 58, 0.18);
+  --danger: #e0603f;  --danger-soft: rgba(224, 96, 63, 0.18); --on-danger: #ffffff;
+  --info: #7aa2ff;    --info-soft: rgba(122, 162, 255, 0.18);
+
+  /* ---------- الخطوط ---------- */
+  --font-ar: 'Cairo', 'IBM Plex Sans Arabic', Tahoma, system-ui, sans-serif;
+  --fs-display: 32px; --lh-display: 1.25;
+  --fs-h1: 26px; --lh-h1: 1.3;
+  --fs-h2: 21px; --lh-h2: 1.35;
+  --fs-h3: 18px; --lh-h3: 1.4;
+  --fs-body: 16px; --lh-body: 1.75;
+  --fs-sm: 14px; --lh-sm: 1.6;
+  --fs-xs: 12px; --lh-xs: 1.5;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+
+  /* ---------- المسافات: مقياس 4px ---------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px;
+  --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px;
+
+  /* ---------- الأنصاف ---------- */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 22px; --r-full: 999px;
+
+  /* ---------- الظلال ---------- */
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --sh-2: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --sh-3: 0 12px 32px rgba(0, 0, 0, 0.16);
+
+  /* ---------- الحركة ---------- */
+  --t-fast: 120ms; --t-base: 200ms; --t-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- أسماء قديمة في الكود: بتشاور على نفس التوكنز ---------- */
+  --panel: var(--surface);
+  --elev: var(--surface-2);
+  --elev-2: var(--surface-2);
+  --border-soft: var(--border);
+  --muted: var(--text-muted);
+  --faint: var(--text-muted);
+  --accent: var(--brand);
+  --accent-soft: var(--brand-soft);
+  --accent-2: var(--brand-2);
+  --ok: var(--success); --warn: var(--warning);
+  --radius: var(--r-lg); --radius-sm: var(--r-md);
+  --shadow: var(--sh-3);
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --brand: #2f5fe0;
+  --brand-strong: #2650c4;
+  --brand-soft: rgba(47, 95, 224, 0.10);
+  --brand-2: #4f8df7;
+  --on-brand: #ffffff;
+
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f1f2f4;
+  --border: #e3e5ea;
+  --border-strong: #d2d5dc;
+  --text: #14161a;
+  --text-dim: #3a4048;
+  --text-muted: #5c636e;
+  --text-inverse: #ffffff;
+  --field: #ffffff;
+
+  --success: #0e7c5a; --success-soft: rgba(14, 124, 90, 0.12);
+  --warning: #b45309; --warning-soft: rgba(180, 83, 9, 0.12);
+  --danger: #b42318;  --danger-soft: rgba(180, 35, 24, 0.12); --on-danger: #ffffff;
+  --info: #1d4ed8;    --info-soft: rgba(29, 78, 216, 0.12);
+
+  --sh-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --sh-2: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --sh-3: 0 12px 32px rgba(16, 24, 40, 0.12);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  background: var(--bg);
+  color: var(--text);
+  text-align: start;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, h4 { margin: 0; font-weight: var(--fw-bold); }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+p { margin: 0; }
+a { color: var(--brand-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); }
+.small { font-size: var(--fs-xs); }
+
+.num, time, table.data td, .chip { font-feature-settings: 'tnum'; unicode-bidi: isolate; }
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
