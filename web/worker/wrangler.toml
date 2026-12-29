@@ -24,3 +24,5 @@ enabled = true
 # معرّف عميل Google العام (مش سر). البريد المسموح في OWNER_EMAIL كسر.
 [vars]
 GOOGLE_CLIENT_ID = "327407124260-402edql9i0ivpo70eujuni4j9motp0k0.apps.googleusercontent.com"
+# البريد الوحيد المسموح له بالدخول بحساب Google.
+OWNER_EMAIL = "elsayed.app.support@gmail.com"
