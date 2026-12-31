@@ -89,7 +89,14 @@ function cookieValue(req, name) {
   }
   return null;
 }
+// قاعدة المستخدم (٣١ ديسمبر ٢٠٢٦): مفيش تسجيل دخول في أي تطبيق — التطبيق يفتح على طول.
+// التطبيق ده لمالك واحد وبيشتغل من وركر خاص، فكل طلب بيتعامل كمالك. الحماية بقت من
+// حدود النشر (مين يقدر يوصل للرابط) مش من بوابة كلمة سر.
 async function authed(req, env) {
+  return true;
+}
+
+async function authedLegacy(req, env) {
   const pw = (env.APP_PASSWORD || '').trim();
   if (!pw) return false;
   const token = cookieValue(req, 'cgs_sid');

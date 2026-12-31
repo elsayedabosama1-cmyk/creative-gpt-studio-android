@@ -35,11 +35,13 @@ function readCookie(req, name) {
   }
   return null;
 }
+// قاعدة المستخدم: مفيش تسجيل دخول — التطبيق يفتح على طول (مالك واحد).
 function authed(req) {
-  const pw = password();
-  if (!pw) return isLocal(req); // no password set: local only
-  const sid = readCookie(req, 'studio_sid');
-  return !!(sid && db.getSession(sid));
+  return true;
+}
+
+function authedLegacy(req) {
+  return false;
 }
 function requireAuth(req, res, next) {
   if (authed(req)) return next();
