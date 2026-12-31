@@ -75,3 +75,10 @@ body { background: var(--bg); color: var(--text); }
   .dock-item.active { color: var(--brand-2); }
   .main { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
+
+/* المشروعات: عمود واحد على الموبايل بدل ما الكروت تتزاحم وتتقص */
+@media (max-width: 900px) {
+  .project-grid { grid-template-columns: 1fr; max-width: 100%; }
+  .main { padding-inline: 12px; }
+  .view { padding-inline: 0; }
+}

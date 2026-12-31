@@ -146,5 +146,37 @@
   <button class="dock-item" id="dock-archive"><svg class="ico"><use href="#i-archive"/></svg><span>الأرشيف</span></button>
   <button class="dock-item" data-view="settings"><svg class="ico"><use href="#i-gear"/></svg><span>الإعدادات</span></button>
 </nav>
+<script>
+// توصيل الشريط السفلي بأزرار الواجهة الموجودة (بدون أي منطق جديد)
+(function () {
+  var dock = document.getElementById('dock');
+  if (!dock) return;
+  var items = dock.querySelectorAll('.dock-item');
+  function setActive(el) {
+    items.forEach(function (i) { i.classList.toggle('active', i === el); });
+  }
+  dock.addEventListener('click', function (e) {
+    var item = e.target.closest('.dock-item');
+    if (!item) return;
+    var view = item.dataset.view;
+    if (view) {
+      var navBtn = document.querySelector('#nav .nav-item[data-view="' + view + '"]');
+      if (navBtn) navBtn.click();
+    } else if (item.id === 'dock-new') {
+      document.getElementById('new-chat') && document.getElementById('new-chat').click();
+    } else if (item.id === 'dock-archive') {
+      document.getElementById('archive-toggle') && document.getElementById('archive-toggle').click();
+    }
+    if (view) setActive(item);
+  });
+  // لو الشاشة اتغيّرت من القائمة الجانبية، الشريط يتبعها
+  document.querySelectorAll('#nav .nav-item[data-view]').forEach(function (navBtn) {
+    navBtn.addEventListener('click', function () {
+      var match = dock.querySelector('.dock-item[data-view="' + navBtn.dataset.view + '"]');
+      if (match) setActive(match);
+    });
+  });
+})();
+</script>
 </body>
 </html>
