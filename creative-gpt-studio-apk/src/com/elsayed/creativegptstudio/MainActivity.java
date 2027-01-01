@@ -35,7 +35,7 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
-    private static final String HOME_URL = "https://creative-gpt-studio.elsayedabosama1.workers.dev/";
+    private static final String HOME_URL = "https://creative-gpt-studio.elsayedabosama1.workers.dev/?k=__CGS_APP_KEY__";
     private static final String HOME_HOST = "elsayedabosama1.workers.dev";
     private static final int REQ_FILE_CHOOSER = 1001;
     private static final int BG = 0xFF0D1015;
