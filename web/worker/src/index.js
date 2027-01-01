@@ -89,6 +89,21 @@ function cookieValue(req, name) {
   }
   return null;
 }
+/** مفتاح التطبيق: هيدر x-cgs-key أو ?k= — يُدمج في بناء الـAPK فقط. */
+async function appKeyValid(req, env) {
+  const expected = (env.APP_KEY || '').trim();
+  if (!expected) return false;
+  const url = new URL(req.url);
+  const provided = (req.headers.get('x-cgs-key') || url.searchParams.get('k') || '').trim();
+  if (!provided) return false;
+  const a = await hmac('key', provided);
+  const b = await hmac('key', expected);
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 async function authed(req, env) {
   const pw = (env.APP_PASSWORD || '').trim();
   if (!pw) return false;
@@ -235,7 +250,8 @@ export async function handleApi(request, env) {
     return json({ app: 'creative-gpt-studio', ok: dbOk, db: dbOk, time: new Date().toISOString() });
   }
   if (path === '/api/auth' && method === 'GET') {
-    return json({ authed: await authed(request, env), passwordRequired: !!(env.APP_PASSWORD || '').trim(), googleClientId: (env.GOOGLE_CLIENT_ID || '').trim() || null, local: false });
+    const keyOk = await appKeyValid(request, env);
+    return json({ authed: keyOk || (await authed(request, env)), passwordRequired: keyOk ? false : !!(env.APP_PASSWORD || '').trim(), googleClientId: (env.GOOGLE_CLIENT_ID || '').trim() || null, local: false });
   }
   if (path === '/api/login' && method === 'POST') {
     const pw = (env.APP_PASSWORD || '').trim();
@@ -284,8 +300,9 @@ export async function handleApi(request, env) {
     return json({ ok: true }, 200, { 'set-cookie': 'cgs_sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0; Secure' });
   }
 
-  if (!(await authed(request, env))) {
-    return json({ error: 'unauthorized', message: 'سجّل الدخول للمتابعة' }, 401);
+  // مفتاح التطبيق بيفتح كل مسارات البيانات من غير أي شاشة دخول.
+  if (!(await authed(request, env)) && !(await appKeyValid(request, env))) {
+    return json({ error: 'unauthorized', message: 'التطبيق مش مصرّح له بالوصول' }, 401);
   }
 
   /* ---- settings ---- */
