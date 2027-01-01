@@ -21,7 +21,7 @@ https://creative-gpt-studio.elsayedabosama1.workers.dev/
 - The release signing keystore is **not in this repo**. It lives in the private repo
   `elsayedabosama1-cmyk/creative-gpt-studio-signing` as `creative-gpt-studio-release.jks`:
   PKCS12, alias `creativegptstudio`, RSA 4096, validity 10000 days, certificate SHA-256
-  `80:F3:FB:8C:AF:74:86:C8:2A:03:FF:04:25:86:96:EE:FF:13:1C:D8:43:FB:C5:03:06:32:B1:4D:9F:1E:3E:2B`.
+  `0C:BB:70:83:43:7F:2B:3B:3C:DC:95:A7:17:24:0F:F7:F1:C8:E7:55:B1:9E:F0:14:9B:AA:17:E0:F8:FA:E2:D0`.
 
 The keystore password is NOT in this repo. It lives in the user's Instinct Vault under
 "Creative GPT Studio APK signing keystore (creative-gpt-studio-release.jks, alias creativegptstudio)".
