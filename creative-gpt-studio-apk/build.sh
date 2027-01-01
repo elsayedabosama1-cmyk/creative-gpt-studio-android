@@ -13,7 +13,11 @@ B="$P/build"; rm -rf "$B"; mkdir -p "$B/compiled" "$B/gen" "$B/classes" "$B/dex"
 "$BT/aapt2" link -o "$B/base.apk" -I "$AJ" --manifest "$P/AndroidManifest.xml" \
   -R "$B/compiled/res.zip" -A "$P/assets" --java "$B/gen" \
   --min-sdk-version 24 --target-sdk-version 34 --version-code "$VC" --version-name "$VN" --auto-add-overlay
-find "$P/src" "$B/gen" -name '*.java' > "$B/sources.txt"
+: "${CGS_APP_KEY:?CGS_APP_KEY is required (app key baked into the APK)}"
+rm -rf "$B/src"; cp -r "$P/src" "$B/src"
+grep -rl '__CGS_APP_KEY__' "$B/src" | xargs -r sed -i "s|__CGS_APP_KEY__|$CGS_APP_KEY|g"
+if grep -rq '__CGS_APP_KEY__' "$B/src"; then echo "ERROR: app key placeholder survived" >&2; exit 1; fi
+find "$B/src" "$B/gen" -name '*.java' > "$B/sources.txt"
 javac -encoding UTF-8 --release 8 -nowarn -classpath "$AJ" -d "$B/classes" @"$B/sources.txt"
 "$BT/d8" --lib "$AJ" --min-api 24 --output "$B/dex" $(find "$B/classes" -name '*.class')
 (cd "$B/dex" && zip -q -X "$B/base.apk" classes.dex)
