@@ -1,3 +1,11 @@
+// مفتاح التطبيق: بيتحفظ أول تشغيل من رابط الـAPK (?k=…) وبيتبعت مع كل طلب.
+const appKey = (() => { try { return localStorage.getItem('cgs_key') || ''; } catch { return ''; } })();
+const f = (path, init = {}) => {
+  const headers = new Headers(init.headers || {});
+  if (appKey) headers.set('x-cgs-key', appKey);
+  return fetch(path, { ...init, headers });
+};
+
 async function handle(res) {
   let data = null;
   try { data = await res.json(); } catch { /* no json */ }
@@ -11,21 +19,21 @@ async function handle(res) {
 }
 
 export const api = {
-  get: (path) => fetch(path, { credentials: 'same-origin' }).then(handle),
-  post: (path, body) => fetch(path, {
+  get: (path) => f(path, { credentials: 'same-origin' }).then(handle),
+  post: (path, body) => f(path, {
     method: 'POST', credentials: 'same-origin',
     headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}),
   }).then(handle),
-  put: (path, body) => fetch(path, {
+  put: (path, body) => f(path, {
     method: 'PUT', credentials: 'same-origin',
     headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}),
   }).then(handle),
-  patch: (path, body) => fetch(path, {
+  patch: (path, body) => f(path, {
     method: 'PATCH', credentials: 'same-origin',
     headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}),
   }).then(handle),
-  del: (path) => fetch(path, { method: 'DELETE', credentials: 'same-origin' }).then(handle),
-  upload: (file) => fetch(`/api/uploads?name=${encodeURIComponent(file.name)}&mime=${encodeURIComponent(file.type || 'application/octet-stream')}`, {
+  del: (path) => f(path, { method: 'DELETE', credentials: 'same-origin' }).then(handle),
+  upload: (file) => f(`/api/uploads?name=${encodeURIComponent(file.name)}&mime=${encodeURIComponent(file.type || 'application/octet-stream')}`, {
     method: 'POST', credentials: 'same-origin',
     headers: { 'content-type': 'application/octet-stream' },
     body: file,
@@ -33,7 +41,7 @@ export const api = {
 };
 
 export async function streamChat(conversationId, payload, handlers, signal) {
-  const res = await fetch(`/api/conversations/${conversationId}/messages`, {
+  const res = await f(`/api/conversations/${conversationId}/messages`, {
     method: 'POST', credentials: 'same-origin',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(payload), signal,
