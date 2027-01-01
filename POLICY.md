@@ -69,6 +69,8 @@ This file is generated. The general framework and the app section are copied ver
 
 ## صانع الفيديو (استوديو الإبداع) — `com.elsayed.creativegptstudio` — منشور
 
+**المستودع على GitHub:** [elsayedabosama1-cmyk/creative-gpt-studio-android](https://github.com/elsayedabosama1-cmyk/creative-gpt-studio-android)
+
 **التطبيق في سطر:** تطبيق أندرويد خفيف بيفتح استوديو محادثة خاص على الويب جوه نافذة عرض.
 
 **البيانات اللي بيجمعها:** مفيش حاجة جوه التطبيق. اللي بتكتبه في المحادثات بيتبعت للاستوديو المستضاف على Cloudflare عشان يولّد الرد. على جهازك بس جلسة الدخول وإعدادات الواجهة.
@@ -145,6 +147,8 @@ The framework is identical everywhere. Only the app section changes, and every a
 ---
 
 ## Creative GPT Studio (Video Maker) — `com.elsayed.creativegptstudio` — Released
+
+**Repository on GitHub:** [elsayedabosama1-cmyk/creative-gpt-studio-android](https://github.com/elsayedabosama1-cmyk/creative-gpt-studio-android)
 
 **The app in one line:** A light Android app that opens a private chat studio on the web inside a WebView.
 
