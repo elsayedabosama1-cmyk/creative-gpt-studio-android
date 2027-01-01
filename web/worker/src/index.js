@@ -229,6 +229,11 @@ export async function handleApi(request, env) {
   const db = env.DB;
   const body = async () => { try { return await request.json(); } catch { return {}; } };
 
+  if (path === '/api/health' && method === 'GET') {
+    let dbOk = false;
+    try { await db.prepare('SELECT 1 AS ok').first(); dbOk = true; } catch { dbOk = false; }
+    return json({ app: 'creative-gpt-studio', ok: dbOk, db: dbOk, time: new Date().toISOString() });
+  }
   if (path === '/api/auth' && method === 'GET') {
     return json({ authed: await authed(request, env), passwordRequired: !!(env.APP_PASSWORD || '').trim(), googleClientId: (env.GOOGLE_CLIENT_ID || '').trim() || null, local: false });
   }
